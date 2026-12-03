@@ -1,0 +1,587 @@
+# PRD.md｜市场投诉质量闭环智能体 POC（Actionable Ontology 可执行业务本体）
+
+> 
+> 用途：Vibe‑Coding 直接消费；POC 使用海信真实 Hidata 本体数据，对接 **Altair GraphStudio MCP（SPARQL）**；YOLO+VLM 多模态模型为**已开发完成远程 HTTP 接口调用**，不再本地模拟推理；面向销售演示 + 内部验证可执行本体智能体全链路；**仅 POC 原型，非生产版本**
+> UI 参考：提供的 index‑single.html 单页工业 Demo，**简洁西门子工业风格，主强调绿色系状态提示，紧凑企业表格，分栏面板布局**，复用其色彩变量、交互模式、状态徽章、弹窗抽屉组件逻辑。
+
+## 1. Product Vision（产品目标）
+
+### 客户需要解决的问题
+
+1. 市场端收到大量口语化、非标准化客户投诉，人工整理缺陷效率低，缺少统一标准编码。
+2. 市场缺陷无法自动映射制造端缺陷，需要工程师人工翻阅历史根因、整改措施。
+3. 找到根因后，整改动作停留在文档描述，**不能自动驱动 MOM/MES 生成点检、培训、SQE 工单**；整改结果无法回流知识图谱，经验无法沉淀。
+4. 缺少可执行本体 (Actionable Ontology)：图谱只存静态知识，业务动作、责任人、校验闭环规则没有绑定，知识不能驱动业务流转。
+
+### 不做这个 POC 原型的后果
+
+> 
+> 只能口头论证概念，没有可演示运行原型；对内无法验证 “缺陷‑根因‑措施‑工单‑知识回流” 完整闭环；对外给销售做商机培训时缺少具象 Demo，销售无法直观理解工业智能体 / 工厂大脑能力，商机识别缺少抓手。
+
+### 成功标准（POC 可观测，可演示）
+
+1. ✅ 可上传 CSV 投诉包 + 图片目录，完成口语投诉→标准化市场缺陷编码（向量检索 + GraphStudio 图谱标准缺陷字典）。
+2. ✅ **远程调用已开发完成 YOLO 目标检测、VLM 图文理解 HTTP 接口**，完成真实多模态缺陷裁决；输出最终锁定缺陷编码。
+3. ✅ 通过 GraphStudio MCP‑SPARQL 查询知识图谱本体：市场缺陷映射制造缺陷，返回多条候选根因（人 / 机 / 料 / 法 / 环 / 测维度），并带出绑定的长期整改措施。
+4. ✅ 人机交互 Human‑in‑loop：支持多选根因、确认措施；支持手动新增根因 / 新增措施写入本体缓冲。
+5. ✅ 根据根因分类 (人 / 机 / 料) 自动分发对应类型工单：
+   - 机：设备点检工单；
+   - 人：班长培训 + 考题工单；
+   - 料：原材料加严抽检工单 AQL / SQE 供应商协同审批工单。
+6. ✅ 模拟 MOM 工单回填结果（合格 / 待验证 / 验证未通过）；工单状态变更触发，将措施验证状态回写到 POC 缓冲层。
+7. ✅ UI 完整图谱可视化链路：市场缺陷‑制造缺陷‑根因‑长期措施‑工单‑验证状态；节点随状态变色（参考参考 Demo 的色彩体系：绿色 = 有效，黄色 = 待验证，橙色 = 验证未通过，灰色 = 待处理）。
+8. ✅ 10 分钟可完整跑完一条端到端演示案例，面向销售完成商机培训，销售能看懂：什么是工业 AI 根因分析商机。
+
+### 失败标准
+
+1. 直接编造根因 / 措施，不调用 GraphStudio MCP 获取本体数据（幻觉输出）。
+2. 链路断裂：前一步输出缺陷编码不能作为输入进入下一步工作流。
+3. 工单类型不随根因维度（人 / 机 / 料）自动切换，全部只出同一种工单。
+4. 工单结果变更，图谱 UI 节点状态无任何更新。
+5. 硬编码大量 mock 业务本体数据，不读取客户提供的真实 RootCause / LongTermAction 本体数据集。
+6. 图片处理环节本地伪造推理结果，不调用远程 YOLO/VLM 服务接口。
+
+### 证据要求（必须基于的数据、工具）
+
+1. 输入源：海信真实 VOC CSV 投诉样本 + 配套缺陷图片文件夹。
+2. 本体数据源：客户 Hidata 导出本体（Model、Department、Role、Position、Material、RootCause、LongTermAction 等表），预导入 Altair GraphStudio 图库。
+3. 图像推理：**远程 HTTP 调用已完成的 YOLO 目标检测、VLM 图文理解服务接口，POC 不做模型训练、不本地部署权重文件**。
+4. 检索工具：向量库（内存加载标准缺陷文本向量，用于投诉文本语义匹配）；
+5. 知识查询：**Altair GraphStudio MCP Server，使用`execute_sparql_query`工具，POC 仅使用`explore`只读模式（SELECT/CONSTRUCT）；SPARQL‑UPDATE 更新语句仅生成预览文本，POC 不执行写入图库**[PyPI](https://pypi.org/project/siemens-graph-studio-mcp-server/?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiI4MWViNmQ5MDcyNmMzZDQ5LWM1MDhiNGVjYjYwZDA5NzcifQ%3D%3D)。
+6. 模拟业务：MOM/MES 为 POC 前端模拟，**不对接真实生产 MOM 接口**。
+7. 根因、措施必须来自 GraphStudio SPARQL 查询，禁止向量 / 大模型直接编造根因。
+
+### 人工审批 / 介入点（Agent 不能自动执行）
+
+1. 候选根因必须由用户人工勾选多选确认；Agent 不能自动选择根因。
+2. 长期整改措施必须人工勾选确认，Agent 不可自动下发工单。
+3. 新增根因、新增长期措施：仅写入本地 POC 缓冲 SQLite；**需要人工点击 flush 按钮才生成 SPARQL‑Update 预览脚本；POC explore 模式下不执行写入 GraphStudio 生产图库**[PyPI](https://pypi.org/project/siemens-graph-studio-mcp-server/?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiI4MWViNmQ5MDcyNmMzZDQ5LWM1MDhiNGVjYjYwZDA5NzcifQ%3D%3D)。
+4. MOM 工单点检 / 培训 / 检验结果，必须人工模拟录入；Agent 不能自动判定工单合格 / 不合格。
+
+### 非目标（本次 POC 不做）
+
+1. ❌ POC explore 模式不执行 GraphStudio SPARQL‑UPDATE 写图库，更新语句只输出预览。
+2. ❌ 不本地部署 YOLO/VLM 模型权重；全部图像推理走外部远程 HTTP 服务。
+3. ❌ 无实时文件夹监控；仅支持页面手动上传 CSV + 选择图片目录。
+4. ❌ 无用户登录 RBAC 权限系统；POC 单会话演示模式。
+5. ❌ 不接入真实 MES/MOM 生产 API，全部工单为前端模拟。
+6. ❌ 不做大规模统计报表；只保留流程链路 + 图谱可视化。
+7. ❌ 不实现完整生产 NCR/CAPA 业务系统，聚焦投诉接入→标准化缺陷→多模态裁决→图谱根因查询→工单触发→结果回流本体缓冲。
+
+## 2. User Persona（用户画像）
+
+### Persona1：内部 POC 演示人员（工程师，主要使用者）
+
+- 使用场景：给销售做 30‑40 分钟商机培训，运行完整 Demo；调试 POC 全链路，调试 MCP、多模态远程接口。
+- 设备：PC 桌面浏览器，大屏投影演示。
+- 操作习惯：按演示脚本顺序操作；可手动新增根因 / 措施，模拟新缺陷场景。
+
+### Persona2：销售（观看者，非操作人）
+
+- 使用场景：观看 10 分钟端到端 Demo，理解商机特征，学习识别制造业 AI 根因分析线索。
+- 设备：会议大屏，PC，只看演示，几乎不操作。
+- 需要看懂：业务链路价值，本体驱动工单流转，知识沉淀闭环。
+
+> 
+> POC 不面向产线操作工，**不需要平板、移动端适配**。
+
+## 3. Core User Flow
+
+### 主 Agent 工作流（确定性步骤流）
+
+```
+# 主流程：市场投诉质量闭环智能体POC
+1. 接收输入：页面上传VOC投诉CSV，选择配套图片目录
+2. 解析导入：解析CSV，绑定投诉ID与图片文件；选中单条投诉案例
+3. 步骤1：文本预处理 + 向量检索
+    3.1 清洗原始口语投诉文本
+    3.2 向量库加载GraphStudio导出的标准缺陷字典，做向量召回候选标准市场缺陷
+    3.3 输出标准化市场缺陷编码，传给下一步
+4. 步骤2：多模态裁决（远程调用外部HTTP服务）
+    4.1 将投诉图片二进制上传远程接口；并行调用【YOLO目标检测服务】、【VLM图文理解服务】
+    4.2 获取返回：缺陷框位置、缺陷类别、图片侧缺陷描述
+    4.3 业务规则比对：文本标准化缺陷 VS 图片识别缺陷，产出【最终锁定缺陷编码】，流转图谱查询
+5. 步骤3：GraphStudio MCP‑SPARQL（explore只读模式）查询业务本体
+    5.1 以最终市场缺陷编码作为入参执行SPARQL查询本体
+    5.2 本体链路：市场缺陷 → 映射制造缺陷 → 关联多条候选RootCause根因（携带人/机/料/法/环/测维度标签）
+    5.3 根因带出绑定LongTermAction长期措施列表
+    5.4 UI图谱动态可视化渲染，Human‑in‑loop人工交互
+6. 人工交互：多选根因，勾选确认长期措施；支持表单新增根因/措施写入SQLite缓冲
+7. 下发工单：依据根因dimension维度标签自动实例化对应MOM模拟工单
+    - 机维度：设备点检工单（人机料法环测点检项）
+    - 人维度：班长培训工单（员工+班长责任人+选择题考题集合）
+    - 料维度：弹窗二选一：线边GBI抽检工单 / SQE供应商协同审批工单
+8. 模拟现场作业：人工录入工单执行结果：合格 / 待验证 / 验证未通过；提交关闭工单
+9. 状态回流：工单结果更新SQLite缓冲层内长期措施验证状态；前端图谱UI节点变色展示状态
+10. 可选：人工点击flush缓冲：生成SPARQL‑Update待执行脚本，仅页面预览输出，**POC不调用MCP执行写操作**
+```
+
+### 每个步骤输入输出
+
+- 步骤 1 输入：上传 CSV 文件、图片目录路径；选中单条投诉记录
+- 步骤 1 输出：单条投诉原始文本、关联图片文件路径
+- 步骤 2 输入：原始投诉文本
+- 步骤 2 输出：标准化市场缺陷编码
+- 步骤 3 输入：标准化市场缺陷编码 + 投诉图片二进制
+- 步骤 3 输出：最终锁定缺陷编码
+- 步骤 4 输入：最终锁定缺陷编码
+- 步骤 4 输出：制造缺陷、候选根因列表、绑定长期措施列表
+- 步骤 5 输入：人工勾选根因、确认措施 / 新增根因措施表单
+- 步骤 5 输出：已确认根因集合、已确认长期措施集合（SQLite 缓冲）
+- 步骤 6 输入：根因维度标签、确认的长期措施
+- 步骤 6 输出：实例化模拟 MOM 工单对象
+- 步骤 7 输入：人工填写工单执行结果
+- 步骤 7 输出：工单关闭，措施验证状态更新
+- 步骤 8 输入：人工确认 flush 操作
+- 步骤 8 输出：SPARQL‑Update 待执行语句集合（页面预览，不执行）
+
+### 异常分支模板
+
+```
+## 输入异常
+- CSV解析失败（格式错误、字段缺失、投诉ID缺失）
+- 图片目录内，投诉ID找不到对应图片文件
+- CSV为空，无投诉记录
+## 参数提取异常
+- 向量检索标准缺陷无匹配结果（召回为空）
+## 外部服务调用异常
+- YOLO/VLM远程HTTP接口调用超时、服务不可达、返回格式异常
+## 工具调用异常（GraphStudio MCP explore只读模式）
+- MCP连接失败、网络超时
+- SPARQL查询语法错误
+- SPARQL执行返回空结果：缺陷在图谱中没有关联制造缺陷、没有关联根因
+- MCP返回RDF数据格式异常，字段缺失（RootCause / dimension / LongTermAction缺失）
+## 业务流程异常
+- 用户未勾选任何根因，点击下发工单
+- 用户勾选根因，未勾选任何长期措施，点击下发工单
+## UI输出异常
+- 图谱可视化节点过多，渲染卡顿
+- 工单模板和根因维度不匹配
+
+### 异常处理规则
+1. CSV解析失败：弹窗提示，告知CSV字段校验失败，列出缺失字段；不继续流程。
+2. 图片缺失：提示“未找到该投诉对应图片”，多模态步骤跳过图片推理，直接沿用文本侧标准化缺陷继续流转。
+3. 向量检索无匹配标准缺陷：标记【新缺陷，图谱暂无匹配】，继续流转到图谱查询。
+4. 远程YOLO/VLM接口调用失败：友好弹窗提示多模态服务异常，回退至文本标准化缺陷作为最终缺陷编码，继续流程；**禁止伪造图片推理结果**。
+5. GraphStudio MCP调用失败：展示友好报错，输出调试SPARQL语句；禁止编造根因；提示“知识图谱查询失败，请检查MCP连接”。
+6. SPARQL返回空（缺陷无历史根因）：UI提示“本体暂无该缺陷历史根因，请人工新增根因与措施”，打开新增表单。
+7. 用户未勾选根因直接下发工单：按钮置灰拦截，提示“请至少选择一条根因后再下发工单”。
+8. 根因已勾选，无措施勾选：拦截，提示“请选择对应的长期整改措施”。
+9. MCP返回字段异常：前端做防御过滤，丢弃异常条目，UI提示部分本体数据解析异常。
+```
+
+## 4. Functional Modules（模块拆解）
+
+### Module‑1：投诉导入解析模块
+
+✅可做
+
+1. 页面上传 VOC CSV，选择图片目录，解析绑定投诉‑图片。
+2. 投诉列表展示，单选案例进入主流程。
+❌不可做：无文件夹轮询监控。
+👉转人工：文件解析报错，需要人工修正 CSV 文件。
+
+### Module‑2：文本标准化 & 向量检索模块
+
+✅可做
+
+1. 投诉文本清洗预处理。
+2. 向量检索，召回 GraphStudio 导出标准缺陷字典，输出标准化市场缺陷编码。
+❌不可做：大模型直接编造标准缺陷，**必须基于向量库内图谱导出标准缺陷**。
+👉转人工：向量无匹配，标记新缺陷，后续人工新增。
+
+### Module‑3：多模态裁决模块（远程调用外部 HTTP 推理服务）
+
+✅可做
+
+1. 上传图片二进制，**并行远程调用 YOLO 目标检测、VLM 图文理解 HTTP 接口**。
+2. 获取检测框、缺陷类别、图文理解描述；执行业务比对规则，输出最终锁定缺陷编码。
+3. UI 展示：图片上渲染 YOLO 返回缺陷检测框；展示远程接口返回推理元信息（可折叠调试面板查看请求 / 响应）。
+❌不可做：本地部署模型权重，本地伪造推理输出。
+👉转人工：远程服务异常，降级使用文本标准化缺陷继续执行后续流程。
+
+### Module‑4：GraphStudio MCP 知识查询模块（核心，explore 只读模式）
+
+> 
+> MCP 服务：`siemens‑graph‑studio‑mcp‑server`，使用`explore`模式，仅启用 13 个只读工具，**不启用 create 写模式工具**，仅调用`execute_sparql_query`执行 SELECT/CONSTRUCT 查询[PyPI](https://pypi.org/project/siemens-graph-studio-mcp-server/?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiI4MWViNmQ5MDcyNmMzZDQ5LWM1MDhiNGVjYjYwZDA5NzcifQ%3D%3D)。
+> ✅可做
+
+1. 封装 MCP 客户端，调用`execute_sparql_query`；传入 SPARQL 查询，获取：市场缺陷、制造缺陷、根因集合（带维度）、长期措施集合。
+2. 解析 MCP 返回 RDF 结果，转换为前端业务对象。
+3. 前端图谱可视化渲染；节点状态颜色映射（复用 Demo 色彩：灰色待处理，绿色验证有效，黄色待验证，橙色验证未通过）。
+❌不可做：POC 运行流程中调用 MCP 执行 SPARQL‑UPDATE 写图库；所有写操作先落 SQLite 缓冲。
+👉转人工：MCP 查询失败 / 返回空，由人工新增根因、措施。
+
+### Module‑5：人机交互本体编辑模块（Human‑in‑loop）
+
+✅可做
+
+1. 展示 SPARQL 返回候选根因（多选框）、长期措施（复选框）。
+2. 表单新增自定义根因（填写名称，选择维度人 / 机 / 料 / 法 / 环 / 测）；新增自定义长期措施。
+3. 新增内容全部写入 SQLite 服务端本地缓冲存储。
+❌不可做：新增内容不直接写入 GraphStudio 图库。
+👉转人工：需要人工确认 flush 操作，才生成待执行 SPARQL‑Update 预览脚本。
+
+### Module‑6：模拟 MOM 工单驱动模块
+
+✅可做
+
+1. 根据根因 dimension 维度，自动加载对应工单模板：
+   - 机：设备点检工单（人机料法环测点检清单）
+   - 人：培训工单（员工、班长责任人、选择题考题集合）
+   - 料：弹窗二选一：线边 GBI 抽检工单 / SQE 供应商协同审批工单
+2. 模拟工单页面，录入执行结果（合格 / 待验证 / 验证未通过），关闭工单。
+❌不可做：不调用真实 MOM/MES 接口。
+👉转人工：工单结果必须人工模拟录入，Agent 不能自动判定结果。
+
+### Module‑7：本体状态回流 & 缓冲模块
+
+✅可做
+
+1. 工单关闭，将验证状态回写到缓冲层对应的长期措施实体。
+2. 驱动图谱 UI 节点颜色变更。
+3. 人工触发 flush：读取缓冲数据，生成 SPARQL‑Update 语句集合，**仅前端页面预览文本，POC 不调用 MCP 执行写入**。
+❌不可做：自动写 GraphStudio 图库。
+👉转人工：flush 动作必须人工按钮触发。
+
+## 5. UI/UX Rules
+
+> 
+> UI 样式参考提供`index‑single.html`工业 Siemens Demo；主色调**绿色系作为成功 / 有效状态；整体简洁紧凑企业 SaaS 工业 UI**。
+
+```
+# UI/UX Rules
+Style:
+- Modern industrial enterprise SaaS，Siemens工业风格，参考提供index‑single.html的CSS色彩变量体系
+- 主状态色：
+  --c‑norm‑b:#82b366（绿色：验证有效）；
+  --c‑hdrp‑b:#d79b00（黄色：待验证）；
+  --danger:#c0392b（橙色：验证未通过）；
+  --ink:#1f2328; --sub:#5b636e; --line:#e3e6ea; --bg:#f4f6f8
+- Clean信息密度高，禁止花哨大动效，仅业务流程过渡动画。
+Framework:
+- React 18
+- Next.js 15 (App Router)
+- TailwindCSS + shadcn/ui
+- 图谱可视化：@react‑force‑graph（展示本体链路）
+Rules:
+1. Desktop‑First，**完全不做移动端适配**。
+2. 页面分栏布局；左上常驻全局上下文锚定区，流程切换上下文不丢失。
+3. 中间主面板动态切换：投诉上传→文本标准化→多模态裁决→图谱查询结果→工单页面。
+4. 右侧常驻知识图谱可视化面板；实体节点颜色严格映射业务状态：
+    - 灰色：待处理
+    - 绿色(#82b366)：验证有效
+    - 黄色(#d79b00)：待验证
+    - 橙色(#c0392b)：验证未通过
+5. 表格使用紧凑企业表格，参考Demo表格样式；禁用大渐变、超大圆角花哨卡片。
+6. 流程使用显性【下一步】按钮推进，**禁止无感知自动跳转页面**。
+7. 按钮状态拦截：前置条件不满足，下发工单、flush按钮置灰，附带文字提示。
+8. 多模态区域展示图片+YOLO绘制缺陷框；可折叠调试面板，展示远程YOLO/VLM接口请求与返回JSON（演示可收起，技术评审打开）。
+9. GraphStudio MCP调试面板可折叠：展示最近执行SPARQL语句，便于排查。
+Theme:
+- POC优先亮色主题；不需要dark mode。
+```
+
+## 6. Technical Stack
+
+```
+# Technical Stack
+Frontend:
+- React 18
+- Next.js 15 (App Router)
+- TailwindCSS
+- shadcn/ui
+- 图谱可视化：@react‑force‑graph
+
+Backend:
+- FastAPI（文件解析、向量调用、MCP封装、缓冲存储、远程多模态接口代理）
+Vector:
+- 本地内存轻量向量库；内存加载标准缺陷向量；POC不部署独立向量数据库服务。
+
+External‑Services:
+1. 图像推理：远程HTTP服务（YOLO目标检测 + VLM图文理解，已开发完成，配置base‑url与api‑key，后端做代理转发，避免前端暴露密钥）
+2. GraphStudio MCP Server：`siemens‑graph‑studio‑mcp‑server`，**固定使用--mode explore只读模式，仅调用execute_sparql_query工具，禁止create模式**。
+
+Database:
+- POC缓冲存储：SQLite；仅保存新增根因、新增措施、模拟工单、验证状态；POC重启允许丢失数据，**不是生产本体库，本体数据全部存GraphStudio**。
+
+Deployment:
+- Docker Compose一键启动POC整套环境
+Authentication:
+- POC无鉴权，单演示会话
+```
+
+## 7. Database Design（SQLite POC 缓冲库，仅 POC 使用，**业务本体主数据存 GraphStudio 图库**）
+
+> 
+> SQLite 只存放 POC 运行时新增、变更的缓冲模拟数据，不存海信原始本体。
+
+```
+# Database Design (POC‑SQLite Only)
+## Table: voc_complaint（导入的投诉记录）
+| Column | Type |
+|---|---|
+| id | INTEGER PRIMARY KEY AUTOINCREMENT |
+| complaint_id | TEXT UNIQUE NOT NULL -- 业务投诉ID，与图片文件名对应 |
+| product_model | TEXT |
+| raw_text | TEXT NOT NULL -- 原始客户投诉文本 |
+| image_file_path | TEXT -- 本地图片路径 |
+| standard_market_defect_code | TEXT NULL -- 步骤1输出标准缺陷编码 |
+
+## Table: buffered_root_cause（POC缓冲新增根因，来自UI新增，非图库原始数据）
+| Column | Type |
+|---|---|
+| id | INTEGER PRIMARY KEY AUTOINCREMENT |
+| name | TEXT NOT NULL |
+| dimension | TEXT CHECK(dimension IN ('人','机','料','法','环','测')) |
+| source | TEXT -- graphstudio / ui_new |
+| create_time | DATETIME DEFAULT CURRENT_TIMESTAMP |
+
+## Table: buffered_long_term_action（缓冲层长期措施；含验证状态）
+| Column | Type |
+|---|---|
+| id | INTEGER PRIMARY KEY AUTOINCREMENT |
+| root_cause_buffered_id | INTEGER NULL FOREIGN KEY(buffered_root_cause.id) |
+| name | TEXT NOT NULL |
+| validation_status | TEXT CHECK(validation_status IN ('pending','valid','invalid')) DEFAULT 'pending' |
+| source | TEXT -- graphstudio / ui_new |
+| create_time | DATETIME DEFAULT CURRENT_TIMESTAMP |
+
+## Table: mock_mom_workorder（模拟MOM工单）
+| Column | Type |
+|---|---|
+| id | INTEGER PRIMARY KEY AUTOINCREMENT |
+| work_order_no | TEXT UNIQUE |
+| work_order_type | TEXT CHECK IN ('inspect','training','sqe') |
+| related_complaint_id | TEXT |
+| buffered_root_cause_ids | TEXT -- json数组，选中根因id |
+| buffered_action_ids | TEXT -- json数组，选中措施id |
+| responsible_role | TEXT |
+| work_content | TEXT |
+| work_result | TEXT CHECK IN ('pending','pass','fail') DEFAULT 'pending' |
+| create_time | DATETIME DEFAULT CURRENT_TIMESTAMP |
+| close_time | DATETIME NULL |
+```
+
+## 8. API Design（FastAPI，REST）
+
+> 
+> 1. 图像推理：后端做代理转发，**API‑KEY 保存在后端环境变量，禁止前端直接访问远程 YOLO/VLM 接口**。
+> 2. GraphStudio 全部本体数据来自 MCP‑SPARQL，API 不硬编码 mock 本体数据。
+
+```
+# API Design
+## 投诉导入
+POST /api/voc/upload
+> 上传CSV，上传图片目录路径；解析返回投诉列表
+GET /api/voc/list
+> 获取已导入投诉列表
+GET /api/voc/{complaint_id}
+> 获取单条投诉原始信息
+
+## Step‑1：文本标准化&向量检索
+POST /api/workflow/step1
+Body: { "complaint_id": string }
+Return: { raw_text, cleaned_text, candidate_standard_defects: [], final_standard_market_defect_code }
+
+## Step‑2：多模态裁决（后端代理调用远程YOLO+VLM HTTP服务）
+POST /api/workflow/step2
+Body: { "complaint_id": string, "market_defect_code": string }
+Return: {
+  yolov_result: { boxes:[], defect_classes:[] },
+  vlm_description: string,
+  final_defect_code: string
+}
+
+## Step‑3：MCP‑SPARQL查询图谱本体（explore只读模式）
+POST /api/workflow/step3‑query‑graph
+Body: { "final_defect_code": string }
+Return: {
+  manufacturing_defect: {},
+  root_cause_list: [ {id,name,dimension} ],
+  long_term_action_list: []
+}
+
+## Step‑4：本体编辑缓冲（新增根因、措施）
+POST /api/buffer/root‑cause/add
+POST /api/buffer/action/add
+GET /api/buffer/get‑buffer‑entities
+> 获取缓冲层全部新增实体
+
+## Step‑5：下发模拟MOM工单
+POST /api/workflow/generate‑workorder
+Body: { complaint_id, selected_root_cause_ids: [], selected_action_ids: [] }
+Return: work_order_object
+
+GET /api/workorder/{work_order_no}
+> 获取工单详情
+
+POST /api/workorder/{work_order_no}/submit‑result
+Body: { work_result: pass | fail | pending }
+> 提交工单执行结果，更新缓冲层措施验证状态
+
+## Step‑6：Flush生成SPARQL Update脚本（仅预览，不执行MCP写）
+POST /api/graph/generate‑flush‑sparql
+> 读取全部buffer数据，生成SPARQL‑Update脚本返回前端展示，**不调用MCP执行写操作**
+
+## Debug接口（演示可折叠调试面板）
+GET /api/debug/mcp/latest‑sparql
+> 返回最近一次发给GraphStudio的SPARQL查询语句
+
+GET /api/debug/multimodal/latest‑request
+> 返回最近一次YOLO/VLM远程接口请求与响应JSON
+```
+
+## 9. AI Coding Rules
+
+```
+# AI Coding Rules
+1. ❗禁止编造mock根因/长期措施；根因、措施优先来自GraphStudio MCP SPARQL查询；只有UI手动新增才写入SQLite缓冲。
+2. GraphStudio MCP固定使用`explore`只读模式；**禁止调用create模式任何写工具；SPARQL‑Update仅生成预览文本，POC绝不执行写入图库**。
+3. YOLO/VLM推理走后端代理远程HTTP接口；密钥存后端环境变量，前端绝对不携带推理服务密钥；禁止本地伪造图片推理结果。
+4. 分层架构：Router → Service Layer → Client(MCP/Vector/Multimodal‑Remote)；禁止业务逻辑写在路由函数内。
+5. 单文件不超过500行，过大进行模块拆分。
+6. MCP调用、远程多模态接口、文件解析全部增加try‑except异常捕获；返回友好业务错误，禁止直接抛原始堆栈给前端。
+7. 使用Pydantic定义所有入参出参Model，前后端字段对齐。
+8. POC禁止硬编码业务本体样本；样本来自上传CSV + GraphStudio图库读取。
+9. 所有写本体操作先落SQLite缓冲；必须人工点击flush，才生成SPARQL‑Update预览。
+10. UI按钮做状态拦截，禁止跳过流程步骤。
+11. 修改DB Schema，同步更新DB_SCHEMA.md。
+12. 重大功能变更更新 CHANGELOG.md。
+13. 禁止自行增加PRD未定义页面与功能。
+```
+
+## 10. Out of Scope（POC 明确不做）
+
+```
+# Out of Scope
+1. ❌ 无登录、RBAC权限系统，POC单会话演示。
+2. ❌ 不接入真实MOM/MES生产接口，全部工单模拟。
+3. ❌ POC不执行GraphStudio SPARQL‑UPDATE写入图库，仅生成脚本预览。
+4. ❌ 不本地部署YOLO/VLM模型权重，全部图像推理走外部远程HTTP接口。
+5. ❌ 无后台文件夹监控轮询；仅页面手动上传CSV。
+6. ❌ 不开发移动端，无手机端响应式布局。
+7. ❌ 不做大规模报表统计看板。
+8. ❌ POC面向单用户演示，不做生产高可用、大并发。
+9. ❌ 不实现完整NCR/CAPA生产业务系统；只实现投诉接入‑标准化‑多模态‑图谱查询‑工单‑缓冲回流演示闭环。
+```
+
+## 11. Milestone Plan（分阶段，适合 Vibe Coding）
+
+```
+# Milestone Plan
+## Phase‑1：基础底座与投诉导入（2‑3天）
+- Docker Compose环境搭建
+- SQLite数据库，DB Schema落地
+- CSV投诉解析上传模块；向量库加载标准缺陷；Step‑1文本标准化接口；基础页面分栏布局，UI参考index‑single.html色彩与组件。
+
+## Phase‑2：GraphStudio MCP只读接入 + 图谱可视化（3‑4天）
+- 封装MCP Client，固定explore只读模式，实现execute_sparql_query调用、异常处理。
+- Step‑3 查询本体接口，返回制造缺陷、根因、长期措施。
+- 右侧@react‑force‑graph图谱可视化，节点业务状态变色。
+- UI：根因多选、措施复选；新增根因/措施表单，写入SQLite缓冲。
+
+## Phase‑3：远程多模态代理接入 + MOM模拟工单模块（3‑4天）
+- Step‑2：后端代理远程YOLO/VLM HTTP接口；UI展示图片+推理检测框；调试面板记录接口请求响应。
+- 根因dimension自动切换工单模板：机点检 / 人培训 / 料‑GBI / SQE。
+- Mock MOM工单CRUD；提交工单结果，更新缓冲层措施状态，驱动图谱节点变色。
+
+## Phase‑4：端到端串联 + Flush功能 + 调试面板 + Demo脚本（2天）
+- 全流程【下一步】按钮串联；业务条件拦截。
+- flush生成SPARQL‑Update预览接口（仅输出，不执行）。
+- 折叠双调试面板：MCP‑SPARQL调试、多模态远程接口调试。
+- 准备黄金演示样本CSV+图片包，验证10分钟完整Demo链路。
+
+## Phase‑5：回归测试，全部异常分支覆盖（2天）
+- 测试场景：CSV损坏、图片缺失、MCP超时、远程多模态服务不可用、SPARQL返回空本体等。
+- 执行全部验收用例。
+```
+
+## 12. Acceptance Criteria 验收标准 & 评估体系
+
+> 
+> POC 面向单用户演示，不做高并发。
+
+### 非功能需求
+
+1. 单用户端到端完整流程 P99 响应 ≤2s（包含 MCP、远程多模态接口网络耗时）。
+2. MCP / 多模态远程接口调用失败页面友好提示，页面不崩溃，有降级逻辑。
+3. 数据安全：推理服务密钥、GraphStudio 凭据全部放在后端环境变量，前端不暴露密钥。
+4. 内网运行 POC，本体业务数据不向外网泄露。
+
+### AC‑功能验收
+
+- [AC‑001] 可上传 VOC CSV + 图片目录，选中投诉进入流程。
+- [AC‑002] Step‑1：原始投诉文本清洗，向量检索图库标准缺陷，输出标准化市场缺陷编码。
+- [AC‑003] Step‑2：后端代理**远程调用 YOLO+VLM HTTP 接口**；页面渲染图片缺陷框；返回最终锁定缺陷编码；服务异常可以降级回退文本缺陷，**禁止伪造推理结果**。
+- [AC‑004] Step‑3：调用 GraphStudio MCP explore 只读模式 SPARQL 查询，拿到市场缺陷→制造缺陷，返回带维度标签根因和绑定长期措施；**禁止本地编造根因**。
+- [AC‑005] UI 图谱动态展开链路；节点颜色跟随业务状态变化（绿 / 黄 / 橙 / 灰）。
+- [AC‑006] 支持多选根因，勾选措施；表单新增根因、措施写入 SQLite 缓冲。
+- [AC‑007] 根因维度 = 机：自动加载设备点检工单模板。
+- [AC‑008] 根因维度 = 人：自动加载培训工单（员工、班长、考题）。
+- [AC‑009] 根因维度 = 料：弹窗二选一，GBI 抽检工单 / SQE 供应商协同工单。
+- [AC‑010] 工单提交合格 / 待验证 / 验证未通过；缓冲层措施状态更新，图谱节点同步变色。
+- [AC‑011] Flush 按钮生成 SPARQL‑Update 脚本预览；**绝不执行写入 GraphStudio 图库**。
+- [AC‑012] MCP 查询返回空本体，UI 提示暂无历史根因，允许人工新增根因。
+- [AC‑013] 业务拦截：未勾选根因，下发工单按钮置灰，附带提示文字。
+- [AC‑014] 远程 YOLO/VLM 服务不可用时，流程降级，沿用文本标准化缺陷继续跑后续链路。
+- [AC‑015] 使用海信真实样本，10 分钟可以完整跑完端到端 Demo。
+
+### 评估指标（POC 原型参考）
+
+```
+## 评估模板
+### 核心指标
+- 任务成功率：≥95%（黄金样本完整链路跑通）
+- 幻觉率：0%，根因/措施只能来自GraphStudio查询或UI人工新增，禁止大模型编造本体实体
+- 工具调用正确率(MCP+向量+远程多模态)：≥95%
+- 异常恢复率：异常友好提示，页面不崩溃 ≥90%
+- 人工介入率：全部关键业务决策点强制人工介入；Agent不自动确认根因、不下发工单
+- P99单端到端响应 ≤2000ms
+
+### 测试用例分类
+正常案例60%；边界案例20%；异常案例20%
+
+正常案例：
+1. 完整链路：市场投诉‑标准化缺陷‑远程多模态推理‑图谱查询根因‑下发机点检工单‑提交合格‑图谱状态更新
+2. 完整链路，根因维度=人，培训工单完整流程
+3. 完整链路，根因维度=料，SQE审批工单流程
+
+边界案例：
+1. 图谱本体无历史根因，人工新增根因、措施分支
+2. 工单结果验证未通过，图谱节点变为橙色
+
+异常案例：
+1. CSV文件损坏、字段缺失，导入报错提示
+2. 投诉图片文件缺失，流程降级
+3. GraphStudio MCP模拟断开调用失败，友好提示，不编造根因
+4. 远程YOLO/VLM接口模拟不可用，降级回文本缺陷，继续流转，不伪造图片推理结果
+5. 向量检索无匹配标准缺陷
+6. 用户不选根因直接点下发工单，按钮拦截提示
+```
+
+---
+
+# 配套项目文件清单（Vibe Coding 项目目录）
+
+```
+/project-root
+├── PRD.md                     # 本产品需求文档（AI优先读）
+├── ARCHITECTURE.md            # 系统架构（MCP客户端、远程多模态代理、向量、缓冲层、数据流）
+├── UI_RULES.md                # UI规范，复制PRD的UI/UX Rules，参考index‑single.html色彩与组件
+├── DB_SCHEMA.md               # SQLite缓冲库完整建表SQL
+├── API_SPEC.md                # OpenAPI YAML接口文档
+├── AI_RULES.md                # AI编码行为规则
+├── TASKS.md                   # 开发任务清单
+├── CHANGELOG.md               # 版本变更记录
+├── prompts/
+│   └── demo‑script.md         # 10分钟面向销售完整演示脚本
+├── docker‑compose.yml
+└── sample‑demo‑data/
+    ├── voc_complaint.csv      # POC演示海信样本CSV
+    └── images/                # 投诉图片样本
+```
+
+> 
+> Vibe Coding 会话起始指令：
+> `Read PRD.md + TASKS.md + AI_RULES.md first`

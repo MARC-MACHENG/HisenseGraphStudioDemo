@@ -1,0 +1,8 @@
+调试时需要安装docker milvus向量库
+
+# 1. MCP(终端 A)
+.\backend\.venv\Scripts\siemens-graph-studio-mcp-server --config graphstudio\ags-config.json --mode explore --transport sse --port 8000
+# 2. 后端(终端 B)
+cd backend; .\.venv\Scripts\python -m uvicorn app.main:app --port 8001
+# 3. 前端(终端 C)
+cd frontend; npm run dev
