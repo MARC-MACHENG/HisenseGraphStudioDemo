@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    container_name: quality-root-cause-api
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: sqlite:////data/poc.db
+      UPLOAD_DIR: /data/uploads
+      ONTOLOGY_MAPPING_PATH: /app/app/config/ontology_mapping.json
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend/poc-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_INTERNAL_URL: http://backend:8000
+    container_name: quality-root-cause-ui
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend

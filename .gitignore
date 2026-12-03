@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.db
+uploads/
+volumes/
+backend/poc-data/
+backend/uploads/
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/next-env.d.ts
+graphstudio/ags-config.json

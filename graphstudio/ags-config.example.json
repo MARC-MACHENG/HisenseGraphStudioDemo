@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "my-server": {
+      "host": "gs.siemens-icx.com.cn",
+      "port": 8080,
+      "username": "",
+      "password": "${AGS_PASSWORD}",
+      "graphmart_uri": "http://cambridgesemantics.com/Graphmart/2ec7910e75ed4aca9071763c600cc253",
+      "default": true
+    }
+  }
+}

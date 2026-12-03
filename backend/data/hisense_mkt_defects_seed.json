@@ -1,0 +1,1047 @@
+[
+  {
+    "name": "缺脚轮（可调底脚、压机托板滚轮）",
+    "desc": "附件缺损",
+    "code": "BXGZYY0182002",
+    "source_type": "provided_seed",
+    "id": "BXGZYY0182002"
+  },
+  {
+    "name": "箱体溢料",
+    "desc": "箱体外损",
+    "code": "BXGZYY0237004",
+    "source_type": "provided_seed",
+    "id": "BXGZYY0237004"
+  },
+  {
+    "name": "回气管碰箱体",
+    "desc": "箱体凝露",
+    "code": "BXGZYY0325001",
+    "source_type": "provided_seed",
+    "id": "BXGZYY0325001"
+  },
+  {
+    "name": "箱体内胆缩凹",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-a4faf5c36acfe24a2f34",
+    "lookup_by_name": true
+  },
+  {
+    "name": "后背缩凹",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-92c0955e79ed9f8eb3f1",
+    "lookup_by_name": true
+  },
+  {
+    "name": "包装内外型号不符",
+    "desc": "包装箱错",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-1585aad7493f78efb6af",
+    "lookup_by_name": true
+  },
+  {
+    "name": "F6电控板故障",
+    "desc": "显示F6代码",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-0f74c9de84a99f2b02b8",
+    "lookup_by_name": true
+  },
+  {
+    "name": "显示组件安装不良",
+    "desc": "显示问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-76823cc097ed0db3328a",
+    "lookup_by_name": true
+  },
+  {
+    "name": "显示窗卡装不到位",
+    "desc": "显示问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-79cd29a950f2346dc5e6",
+    "lookup_by_name": true
+  },
+  {
+    "name": "显示支架安装不到位",
+    "desc": "显示问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-f57dc7280f12b21ba6ff",
+    "lookup_by_name": true
+  },
+  {
+    "name": "显示屏面板磨花、划伤",
+    "desc": "显示问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-96698e6893569b186bdf",
+    "lookup_by_name": true
+  },
+  {
+    "name": "主控端接插不良",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-e559c05d7131439872a5",
+    "lookup_by_name": true
+  },
+  {
+    "name": "灯开关线束接插不良",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-6bb732bef870f6145fd2",
+    "lookup_by_name": true
+  },
+  {
+    "name": "LED灯烧",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ad7efdc79dd1e98cb34b",
+    "lookup_by_name": true
+  },
+  {
+    "name": "自断电控制板本身损坏",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-7c856153ef34648f8948",
+    "lookup_by_name": true
+  },
+  {
+    "name": "磁铁漏装、丢失",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ce60d9b25e9955ad322e",
+    "lookup_by_name": true
+  },
+  {
+    "name": "温度熔断器插接不良(风冷冰箱)",
+    "desc": "制冷差不停机(电器部件)",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-9186bd05727e6f7da6ff",
+    "lookup_by_name": true
+  },
+  {
+    "name": "灯开关失效",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-dcdb4270568f527e45de",
+    "lookup_by_name": true
+  },
+  {
+    "name": "灯开关装配不到位",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-663249a55f684fe53ee0",
+    "lookup_by_name": true
+  },
+  {
+    "name": "变频连接线接插不良",
+    "desc": "制冷差不停机(电器部件)",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-c95c8a74dbc3d843a482",
+    "lookup_by_name": true
+  },
+  {
+    "name": "加热器接插件不良",
+    "desc": "不工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-f46e832f73b7d1f4587b",
+    "lookup_by_name": true
+  },
+  {
+    "name": "蒸发器碰箱体",
+    "desc": "箱体凝露",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-9f10995df5fb801d52c9",
+    "lookup_by_name": true
+  },
+  {
+    "name": "缺门搁架",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-1b9fe3f92a0ff1e8c607",
+    "lookup_by_name": true
+  },
+  {
+    "name": "产品型号错",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-8a15de8b61529beb07cb",
+    "lookup_by_name": true
+  },
+  {
+    "name": "能效标识缺、错",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-cfb34e924c6c3624cb2d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "缺冰盒",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ea72db49ad55c77aae69",
+    "lookup_by_name": true
+  },
+  {
+    "name": "缺玻璃挡板",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-f4685e0f2280bdc154d6",
+    "lookup_by_name": true
+  },
+  {
+    "name": "说明书缺、错",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-37cdbd7392b89c797bcb",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门限位块（助吸器）卡",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-a8122378a18278ff48b8",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体中缝不均",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-606e8da7b7146dbb8ae0",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体划痕（轻微，局部）",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-7584aa67b5af02cff8da",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体面板覆膜破损",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-630ef83cdc55e27524f1",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体面板色差",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-aa6ce1c3e555a46b2641",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体缩凹",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-f6c9b4d1dcc12353da63",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门端盖裂(注明哪个门)",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-e147faa8c66567093c2c",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门把手安装不良",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-bbb398e59ed9edd40ea2",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门把手外观不良",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-3f1474d6fcc6d405c889",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体高低不平",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-732fe29b71e5a201089a",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体油污、脏污",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-863489d829980df12a0a",
+    "lookup_by_name": true
+  },
+  {
+    "name": "玻璃门胶痕",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-24fe2344a655c1fa07dd",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门端盖拉手闪缝",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-80b32cac6f36dc68adb7",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体玻璃面板闪缝",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-6e97541b0cbc4fdd651c",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门封条变形、破",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-b415ec461f8b05e4a310",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体前后不平",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-e03cc1f691bcaf9fa1e4",
+    "lookup_by_name": true
+  },
+  {
+    "name": "竖搁板坏",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-b6abfc112de35328ebf9",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆变形",
+    "desc": "门体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-640606e3b9d1eac9db81",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆划伤",
+    "desc": "门体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4271e7fa11d357c815e3",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆离泡",
+    "desc": "门体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-bf10fb6cee120a61f657",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆碰伤",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-d2d02e0c951f59e94e52",
+    "lookup_by_name": true
+  },
+  {
+    "name": "发泡不良",
+    "desc": "门体凝露",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4f10c9e4554342ead847",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体两侧装饰条破损",
+    "desc": "门体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-934307470f41a5b8cf3a",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体溢料",
+    "desc": "门体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-838b001fb11bf4b93cd6",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体掉漆",
+    "desc": "门体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-245da999e5a708e093e2",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体两侧装饰条划伤",
+    "desc": "门体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-307b0f1dac67b80c2c9d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门限位块（助吸器）坏",
+    "desc": "门体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-6f5f165ec3894cb87526",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆油污、脏污",
+    "desc": "门体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-27292f525d0089c4f477",
+    "lookup_by_name": true
+  },
+  {
+    "name": "抽屉中缝不均",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-891f35dedd66f2b3517d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "铰链盖歪斜闪缝",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-2635e01e51d37ad5c5d7",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压缩机后罩松",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4121ec4b940627347a59",
+    "lookup_by_name": true
+  },
+  {
+    "name": "后背分层",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-dd71ea411a504edd3bed",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体内胆分层",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-2ec05fa240b829e954fb",
+    "lookup_by_name": true
+  },
+  {
+    "name": "侧板缩凹",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-879f9c91a96301a0f3ea",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆裂",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-df07a5358b46b1a01523",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体内胆分层",
+    "desc": "箱门体发泡外观不良",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-108507e7a955203815c8",
+    "lookup_by_name": true
+  },
+  {
+    "name": "上、中、下梁凝露",
+    "desc": "箱体流水",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-50bfa1164de8a2ddd7ab",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体内胆变形",
+    "desc": "箱体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-b92247e1524271a488db",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体内胆碰伤",
+    "desc": "箱体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ba18756c68fe31799686",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体内胆脏污",
+    "desc": "箱体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-89dac71bbf372a59325e",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体掉漆",
+    "desc": "箱体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-8b4b21cc56f4706bd164",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体离泡",
+    "desc": "箱体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ec411ffd519c061cefe7",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体缩料",
+    "desc": "箱体外损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ecb41f02a3823fe8cb52",
+    "lookup_by_name": true
+  },
+  {
+    "name": "风扇电机噪音大",
+    "desc": "噪音大",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-86468177c9f8514f99ce",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压机噪音超标",
+    "desc": "噪音大",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-cbaafd8cc9df113d7f2e",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压缩机不启动",
+    "desc": "不工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-da550f58784fbe16ef95",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压机不启动（管路系统泄露）",
+    "desc": "不工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-d9f97344889e4681bbfc",
+    "lookup_by_name": true
+  },
+  {
+    "name": "内部线路破损（发泡层）",
+    "desc": "不工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-d6236d517840277f98d9",
+    "lookup_by_name": true
+  },
+  {
+    "name": "加热器接插件不良（化霜）",
+    "desc": "不化霜",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-f5d519d63a86681fea9f",
+    "lookup_by_name": true
+  },
+  {
+    "name": "干燥过滤器与毛细管接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-25084647249ccf97bddd",
+    "lookup_by_name": true
+  },
+  {
+    "name": "风机线束接插不良",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-2ccf80ae077cda522f2b",
+    "lookup_by_name": true
+  },
+  {
+    "name": "风门线束接插不良",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ec43739f4c9031052d86",
+    "lookup_by_name": true
+  },
+  {
+    "name": "干燥过滤器大头接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-b8a12bcf6b3cf3da0f5c",
+    "lookup_by_name": true
+  },
+  {
+    "name": "冷冻蒸发器与冷藏蒸发器焊口漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-74e8eccfe63a9f26014e",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压缩机与封尾管接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-019d57ba10555df0cb6d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压缩机与左冷凝器进口接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-cb35142138cd1ec4c11b",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压缩机与回气管接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-e2168f1d2bbdf58d8915",
+    "lookup_by_name": true
+  },
+  {
+    "name": "封尾管封口漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-e724150cec336466b981",
+    "lookup_by_name": true
+  },
+  {
+    "name": "干燥过滤器处抽空灌气管封口漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4a18a5a23a5b25cceb0d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "冷冻层架蒸发器接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-fa5cd0037f0131327a6d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "电磁阀与毛细管3接头漏(黄色靠近箱体)",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-da7683f87af488e77679",
+    "lookup_by_name": true
+  },
+  {
+    "name": "防凝露管出口与右冷凝器进口接头漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-72753f102811b23d3a6b",
+    "lookup_by_name": true
+  },
+  {
+    "name": "电磁阀与毛细管1接头漏(蓝色靠近压机)",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-04eb971662082279ab89",
+    "lookup_by_name": true
+  },
+  {
+    "name": "冷凝水蒸发管与除露管焊口漏",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-dd348e7db2bfd7ee0638",
+    "lookup_by_name": true
+  },
+  {
+    "name": "系统脏堵",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-fb3610ccabe5c3267ce7",
+    "lookup_by_name": true
+  },
+  {
+    "name": "蒸发器与回气管焊口漏（泡层外部）",
+    "desc": "工作不制冷",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-a2b3ed97b1881aa3c071",
+    "lookup_by_name": true
+  },
+  {
+    "name": "回风口堵塞（泡料堵）",
+    "desc": "冷藏室不冷（风冷冰箱）",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-1ec645dc7fe61a97766a",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门封条吸合闪缝",
+    "desc": "冷藏室结冰",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-fdb393b978d9eee9f40b",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门封条吸合面积不够",
+    "desc": "冷藏室结冰",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-a344bcb7092682fdc203",
+    "lookup_by_name": true
+  },
+  {
+    "name": "排水管冰堵(风冷）",
+    "desc": "冷藏室流水",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-7cb5fd9938fc5552dad2",
+    "lookup_by_name": true
+  },
+  {
+    "name": "排水管堵泡料",
+    "desc": "冷藏室流水",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-76de14345311b4e31874",
+    "lookup_by_name": true
+  },
+  {
+    "name": "箱体内胆划伤",
+    "desc": "箱体内胆伤",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-f11ff8f513b8982b6f5e",
+    "lookup_by_name": true
+  },
+  {
+    "name": "显示板按键功能失效",
+    "desc": "显示问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-a8e06c487062ee29fcbf",
+    "lookup_by_name": true
+  },
+  {
+    "name": "显示屏脏",
+    "desc": "显示问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4035c4b4feb9fb50d0f4",
+    "lookup_by_name": true
+  },
+  {
+    "name": "磁敏开关坏（干簧管）",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-ba7fbc2367fcb4f7caf4",
+    "lookup_by_name": true
+  },
+  {
+    "name": "加热器坏(温度补偿)",
+    "desc": "制冷差不停机(电器部件)",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4724d9105c1a52db80eb",
+    "lookup_by_name": true
+  },
+  {
+    "name": "变温传感器失效",
+    "desc": "制冷正常不停机",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-dd1930e62ff285cc8660",
+    "lookup_by_name": true
+  },
+  {
+    "name": "冷冻传感器失效",
+    "desc": "制冷正常不停机",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-781f4feb20ee89cb2f18",
+    "lookup_by_name": true
+  },
+  {
+    "name": "环境传感器失效",
+    "desc": "制冷正常不停机",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-0677e03816b1033aa568",
+    "lookup_by_name": true
+  },
+  {
+    "name": "冷藏传感器失效",
+    "desc": "制冷正常不停机",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-525d08a1363b149b6efc",
+    "lookup_by_name": true
+  },
+  {
+    "name": "压机漏电",
+    "desc": "箱体漏电",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-99cb3b0bdd3896dcb151",
+    "lookup_by_name": true
+  },
+  {
+    "name": "玻璃搁架饰条裂",
+    "desc": "玻璃部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-32780d9e073ee53a37a1",
+    "lookup_by_name": true
+  },
+  {
+    "name": "抽屉轨道坏",
+    "desc": "抽屉打开困难",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-8f4474c6769afa39428d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "中铰链变形",
+    "desc": "铰链坏",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-fcb9990fe3c649ea3764",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门体装饰条划伤",
+    "desc": "门体故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-e981e0fe0a1bf6bafbb2",
+    "lookup_by_name": true
+  },
+  {
+    "name": "竖隔板坏",
+    "desc": "竖隔板凝露",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-8cfc358ed62ab5f42773",
+    "lookup_by_name": true
+  },
+  {
+    "name": "风道盖板外观不良",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-dade0f06bc22e1c5d049",
+    "lookup_by_name": true
+  },
+  {
+    "name": "抽屉裂",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-0a0d65ab9a1e1415a0a3",
+    "lookup_by_name": true
+  },
+  {
+    "name": "制冰盒裂、松",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-0ced88644f0c7ea4c9db",
+    "lookup_by_name": true
+  },
+  {
+    "name": "门搁架裂",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-90f4179e2bb59012b887",
+    "lookup_by_name": true
+  },
+  {
+    "name": "电动风门故障（卡死、电机坏、检测开关坏）",
+    "desc": "冷藏室过冷（风冷冰箱）",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-09df14a1169aae87f1cd",
+    "lookup_by_name": true
+  },
+  {
+    "name": "缺果菜盒",
+    "desc": "附件缺损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-3598f657705064a9fce7",
+    "lookup_by_name": true
+  },
+  {
+    "name": "真空盒裂",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-940bd38cc5d69892f37d",
+    "lookup_by_name": true
+  },
+  {
+    "name": "果菜盒裂",
+    "desc": "塑料部件破损",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-d283d2b147fa3af07da4",
+    "lookup_by_name": true
+  },
+  {
+    "name": "主控板不良",
+    "desc": "照明故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-7128aaf84afc89387ac0",
+    "lookup_by_name": true
+  },
+  {
+    "name": "用电安全",
+    "desc": "用电安全",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-4950b66dcafc250f59e1",
+    "lookup_by_name": true
+  },
+  {
+    "name": "制冷问题",
+    "desc": "制冷问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-c6e7ba01b5e18e1b569a",
+    "lookup_by_name": true
+  },
+  {
+    "name": "凝露/流水",
+    "desc": "凝露/流水",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-748b61fb93173bc5ac3f",
+    "lookup_by_name": true
+  },
+  {
+    "name": "电气控制系统故障",
+    "desc": "电气控制系统故障",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-3303d2dfd5f89537582e",
+    "lookup_by_name": true
+  },
+  {
+    "name": "内胆质量",
+    "desc": "内胆质量",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-d541a069bca58ee151cb",
+    "lookup_by_name": true
+  },
+  {
+    "name": "产品质量的宽泛问题",
+    "desc": "产品质量的宽泛问题",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-3c98066f7e13b977d920",
+    "lookup_by_name": true
+  },
+  {
+    "name": "外观质量",
+    "desc": "外观质量",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-b16f0f9bd2c8b6ff076f",
+    "lookup_by_name": true
+  },
+  {
+    "name": "部件/附件质量",
+    "desc": "部件/附件质量",
+    "code": null,
+    "source_type": "provided_seed",
+    "id": "seed-eb79479f54667adb4d3d",
+    "lookup_by_name": true
+  }
+]

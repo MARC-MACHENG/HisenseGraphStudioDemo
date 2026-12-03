@@ -1,0 +1,79 @@
+{
+  "base_iri": "",
+  "comment": "把下列类和属性填成 GraphStudio 实际发现的完整 IRI。字段 local name 按客户提供的表头命名；仅填表名/字段名不能推断其真实 RDF IRI。",
+  "classes": {
+    "mkt_defect": "",
+    "case_defect": "",
+    "root_cause": "",
+    "long_term_action": ""
+  },
+  "properties": {
+    "mkt_defect_id": "",
+    "mkt_defect_name": "",
+    "mkt_defect_desc": "",
+    "mkt_defect_status": "",
+    "mkt_defect_classification": "",
+    "case_defect_id": "",
+    "case_defect_mkt_defect_id": "",
+    "case_defect_mfg_defect_id": "",
+    "case_defect_root_cause_id": "",
+    "case_defect_long_action_id": "",
+    "root_cause_id": "",
+    "root_cause_name": "",
+    "root_cause_dimension": "",
+    "root_cause_status": "",
+    "long_action_id": "",
+    "long_action_name": "",
+    "long_action_status": "",
+    "case_defect_status": "",
+    "mkt_defect_appearance_detection": ""
+  },
+  "expected_local_names": {
+    "MktDefect": [
+      "id",
+      "name",
+      "status",
+      "appearanceDetection",
+      "classification",
+      "desc",
+      "deptId"
+    ],
+    "CaseDefect": [
+      "id",
+      "status",
+      "caseId",
+      "mfgDefectId",
+      "mktDefectId",
+      "modelId",
+      "positionId",
+      "roleId",
+      "deptId",
+      "occurredAt",
+      "materialId",
+      "rootCauseId",
+      "tempActionId",
+      "longActionId",
+      "verificationId",
+      "execRound",
+      "longActionVersion"
+    ],
+    "RootCause": [
+      "id",
+      "name",
+      "status",
+      "dimension",
+      "version"
+    ],
+    "LongTermAction": [
+      "id",
+      "name"
+    ]
+  },
+  "notes": [
+    "CaseDefect 是市场缺陷、制造缺陷、根因和长期措施之间的关联实例。",
+    "根因和长期措施按客户说明是一对多；一个根因可在 CaseDefect 中对应多条 longActionId 关联。",
+    "本次 POC 不查询 Department、Role、Position 责任人信息。",
+    "RootCause.dimension 值为：人、机、料、法、环、测。",
+    "Flush 预览按 CaseDefect.id/rootCauseId/longActionId 创建关联记录；需在 GraphStudio discovery 中确认这三个字段的实际 RDF property IRI 与数据类型。"
+  ]
+}
